@@ -114,7 +114,7 @@ figure.sk figcaption b { color: var(--ink); }
 
 /* verdicts (mirrors the ✓ / ✗ / ~ marks in the sketches) */
 .verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-.v { background: var(--card); border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; grid-template-columns: 26px 1fr; gap: 4px 10px; align-items: start; }
+.v { background: var(--card); border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; grid-template-columns: 26px 1fr; grid-template-rows: auto 1fr; align-content: start; gap: 4px 10px; align-items: start; }
 .v .m { font: 700 1.4rem/1 var(--f-hand); grid-row: span 2; }
 .v .m.ok { color: var(--pass); } .v .m.no { color: var(--fail); } .v .m.mid { color: #e08a00; }
 .v h4 { margin: 0; font: 700 1rem var(--f-body); }
