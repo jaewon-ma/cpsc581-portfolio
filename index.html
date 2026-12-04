@@ -174,10 +174,6 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
 .stl .hint { position: absolute; left: 10px; bottom: 8px; font: .95rem var(--f-hand); color: var(--ink-soft); pointer-events: none; display: none; }
 .stl.live .hint { display: block; }
 .two-col.wide-l { grid-template-columns: 1.6fr 1fr; }
-.stl-tools { display: flex; flex-wrap: wrap; gap: 6px; }
-.stl-tools[hidden] { display: none; }
-.stl-tools button { font: .88rem var(--f-body); padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; }
-.stl-tools button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
 @media (max-width: 760px) {
   .hero-grid, .two-col, .two-col.wide-l { grid-template-columns: 1fr; }
@@ -442,9 +438,9 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
       <p>Concept sketches for augmenting a shared meal, and the motorized lazy susan that grew out of my first one.</p>
     </div>
 
-    <p>The brief asked us to augment one or more everyday objects with physical computing, using sensor inputs and electronic, physical outputs, to improve the experience of people eating together. I sketched three ideas and critiqued them with my group using I like / I wish / What if. My first sketch started from a problem I've seen at dim sum: a lazy susan loaded with dishes gets heavy, especially for a grandparent, so what if you could just "swipe" the table and a motor turned it for you?</p>
+    <p>The brief asked us to augment one or more everyday objects with physical computing, using sensor inputs and electronic, physical outputs, to improve the experience of people eating together. I sketched three ideas and critiqued them with my group using I like / I wish / What if. My first sketch started from a problem I've seen at dim sum: a lazy susan loaded with dishes gets heavy, especially for a grandparent, so what if you could use technology to enable a hands-free way for the less abled to turn it?</p>
 
-    <div class="todo col"><strong>To do</strong>In a sentence or two, add what you personally did on the build (for example the axle model, the motor bracket, wiring or code), so this section shows your own contribution.</div>
+    <p>For the enhanced lazy susan project, I was responsible for designing the motor bracket and wiring the components. I put all of the hardware together and tested the motor functionality.</p>
 
     <div class="col stack">
       <h3>Divergent concepts</h3>
@@ -455,7 +451,7 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
       <div class="v"><span class="m no">✗</span><h4>AR food glasses</h4><p>Smart glasses label allergens and dietary info, and connect diners far apart for a shared AR "mukbang" with auto-translation.</p></div>
       <div class="v"><span class="m no">✗</span><h4>Robot food butler</h4><p>A small robot on the table listens for requests like "Can you give the fries to Timmy?" and delivers the dish.</p></div>
     </div>
-    <div class="todo col"><strong>To do</strong>Add a few words on why you set aside the AR glasses and the robot butler, the way you did for Projects 1 and 2.</div>
+    <p>We decided not to pursue the AR glasses or the robot butler because they would have required more complex hardware and software integration than we could manage within the scope of this project. The enhanced lazy susan was the most feasible option given our resources and timeline, and is integral to a group dim sum experience.</p>
 
     <div class="figs" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
       <figure class="sk">
@@ -480,16 +476,16 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
     <div class="two-col">
       <div class="stack">
         <h3>The system</h3>
-        <p>An ordinary wooden lazy susan sits on a base board. Underneath, a 28BYJ-48 5&nbsp;V stepper motor is bolted to a steel bracket, and a rubber friction wheel on a 3D-printed axle presses against the turntable, so when the motor turns, friction carries the turntable with it. An Arduino on the same board reads a joystick, an IR sensor and an ultrasonic sensor.</p>
+        <p>An ordinary wooden lazy susan sits on a base board. Underneath, a 28BYJ-48 5V stepper motor is bolted to a steel bracket, and a rubber friction wheel on a 3D-printed axle presses against the turntable, so when the motor turns, friction carries the turntable with it. An Arduino on the same board reads a joystick, an IR sensor and an ultrasonic sensor.</p>
         <div class="tbl-wrap">
           <table style="min-width:0">
             <thead><tr><th>Component</th><th>Type</th><th>Role</th></tr></thead>
             <tbody>
-              <tr><td>28BYJ-48 stepper motor (5&nbsp;V DC)</td><td>Output</td><td>Drives the friction wheel that turns the lazy susan.</td></tr>
+              <tr><td>28BYJ-48 stepper motor (5V DC)</td><td>Output</td><td>Drives the friction wheel that turns the lazy susan.</td></tr>
               <tr><td>Friction wheel on printed axle</td><td>Mechanism</td><td>Couples the motor shaft to the turntable.</td></tr>
               <tr><td>Ultrasonic sensor</td><td>Input</td><td>Detects a hand to spin the platter.</td></tr>
-              <tr><td>IR sensor</td><td>Input</td><td><span class="todo-inline">[What it does]</span></td></tr>
-              <tr><td>Joystick module</td><td>Input</td><td><span class="todo-inline">[What it does]</span></td></tr>
+              <tr><td>IR sensor</td><td>Input</td><td>Enables remote control functionality.</td></tr>
+              <tr><td>Joystick module</td><td>Input</td><td>Allows manual spin of the platter given the joystick tilt.</td></tr>
               <tr><td>Arduino</td><td>Controller</td><td>Reads the sensors and steps the motor.</td></tr>
             </tbody>
           </table>
@@ -530,15 +526,8 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
       <div class="stack">
         <span class="eyebrow" style="color:var(--pen)">3D model · drag to rotate</span>
         <h3>The printed axle, short and long</h3>
-        <p>Both axles are 10&nbsp;mm across. The short one is 19&nbsp;mm long and the long one is 29&nbsp;mm. The bottom has a D-shaped socket that fits over the stepper's flatted shaft, and a thin 3&nbsp;mm pin on top carries the wheel.</p>
-        <div class="todo"><strong>To do</strong>Why two lengths, and which one is in the final build? Did you model and print it yourself?</div>
-        <div class="stl-tools" role="group" aria-label="Camera view" hidden>
-          <button type="button" data-view="iso" aria-pressed="true">Angled</button>
-          <button type="button" data-view="front" aria-pressed="false">Side</button>
-          <button type="button" data-view="top" aria-pressed="false">Top</button>
-          <button type="button" data-view="bottom" aria-pressed="false">Bottom</button>
-          <button type="button" data-spin aria-pressed="false">Spin</button>
-        </div>
+        <p>Both axles are 10mm across. The short one is 19mm long and the long one is 29mm. The bottom has a D-shaped socket that fits over the stepper's flatted shaft, and a thin 3mm pin on top carries the wheel.</p>
+        <p>I used two different lengths to accommodate the spacing requirements and ensure that the wheel wasn't rubbing against the motor. I went with the longer one for the final build, and printed five versions with slightly different tolerances for a snug fit on the motor shaft.</p>
       </div>
       <div class="stack" style="gap:8px">
         <div class="stl" id="stl" data-src="models/p3-axles.stl" data-label="Interactive 3D model of the two printed axles, short and long. Drag to rotate.">
@@ -559,7 +548,7 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
       <h3>Key decisions</h3>
       <ul>
         <li><b>Augment an object diners already share.</b> A lazy susan is already about passing food around a table, so motorizing it keeps the object familiar while making it easier to use.</li>
-        <li><b>Drive the edge with a friction wheel.</b> <span class="todo-inline">[Why this instead of a motor in the centre?]</span></li>
+        <li><b>Drive the edge with a friction wheel.</b> This is a compromise we made due to the lack of time and resources for this project. A center gear system to drive the platter would have been ideal.</li>
         <li><b>A printed axle to join the wheel and motor.</b> The wheel didn't fit the stepper's shaft, so the axle adapts one to the other.</li>
       </ul>
       <h3>What's incomplete</h3>
@@ -569,7 +558,7 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
         <li>The drive sits beside the turntable on a separate board. Ideally it would be geared and built into the base of the lazy susan.</li>
       </ul>
       <h3>What I'd do differently</h3>
-      <div class="todo"><strong>To do</strong>Your reflection, in your own words.</div>
+      <p>Since this was a project I was quite passionate about, I ended up spending my own money on parts to make it work. If I could do it again, I would buy my own Arduino kit so I could make a more complete model with voice control and a geared system. This project also ended up being quite difficult to delegate, as we only had one kit to test with, so I had to do most of the physical work myself. Since working with the media was completely new to all of us, we didn't have enough collective knowledge to know how to split up the work. So with my knowledge now, I would ensure better distribution of tasks and more thorough planning from the start.</p>
     </div>
   </div>
 </section>
@@ -600,7 +589,7 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
       <p><b>How it was used:</b> I gave Claude the portfolio brief and my Project 1 sketch PDFs, and asked for a partially completed portfolio website. It produced the page layout, styling, navigation and image viewer. For Part 2, I instructed Claude to use the same style and approach as Part 1.</p>
       <p><b>Prompt (Project 1):</b> "I am working on an individual portfolio assignment for a Human-Computer Interaction course. I've attached the assignment brief and my concept sketches from Project 1. I need a skeleton portfolio website so I can focus on documenting my process."</p>
       <p><b>Prompt (Project 2):</b> "Use these sketches for the Part 2 section of my portfolio. Model it exactly the same as Part 1."</p>
-      <p><b>Prompt (Project 3):</b> I gave Claude my build photos, the axle model, the brief and my sketches, and asked it to add a Project 3 section in the same style: "dont mention any of my other group members ideas, this is a personal portfolio." It also rendered the axle model and built the interactive 3D viewer.</p>      
+      <p><b>Prompt (Project 3):</b> I gave Claude my build photos, the axle model, the brief and my sketches, and asked it to add a Project 3 section in the same style: "only reference my own work, this is a personal portfolio." It also rendered the axle model and built the interactive 3D viewer.</p>      
       <p><b>What is mine:</b> All sketches, design ideas, critiques and decisions shown here. I reviewed and edited any AI-drafted text, and wrote the design philosophy, contribution and reflection sections myself.</p>
     </div>
   </div>

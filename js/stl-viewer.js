@@ -68,9 +68,7 @@ export async function mountStl(el, opts = {}) {
   resize();
   setView('iso');
 
-  let spin = false;
   function frame() {
-    if (spin) mesh.rotation.z = edges.rotation.z = mesh.rotation.z + 0.01;
     controls.update();
     renderer.render(scene, camera);
   }
@@ -78,11 +76,7 @@ export async function mountStl(el, opts = {}) {
   renderer.setAnimationLoop(frame);
   new ResizeObserver(resize).observe(el);
 
-  return {
-    setView,
-    setSpin: on => { spin = on; },
-    canvas: renderer.domElement,
-  };
+  return { canvas: renderer.domElement };
 }
 
 // Wire up the page's viewer, loading only once it scrolls near the viewport.
@@ -92,18 +86,7 @@ if (el && !window.__stlStill) {
     if (!es.some(e => e.isIntersecting)) return;
     io.disconnect();
     try {
-      const v = await mountStl(el);
-      document.querySelectorAll('.stl-tools [data-view]').forEach(b => b.addEventListener('click', () => {
-        v.setView(b.dataset.view);
-        document.querySelectorAll('.stl-tools [data-view]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
-      }));
-      const s = document.querySelector('.stl-tools [data-spin]');
-      if (s) s.addEventListener('click', () => {
-        const on = s.getAttribute('aria-pressed') !== 'true';
-        s.setAttribute('aria-pressed', String(on));
-        v.setSpin(on);
-      });
-      document.querySelector('.stl-tools')?.removeAttribute('hidden');
+      await mountStl(el);
     } catch (err) {
       console.warn('STL viewer unavailable, showing the still render.', err);
     }
