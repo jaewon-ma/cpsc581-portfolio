@@ -198,7 +198,7 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
       <li><a class="l" href="#p1">Project 1</a></li>
       <li><a class="l" href="#p2">Project 2</a></li>
       <li><a class="l" href="#p3">Project 3</a></li>
-      <!-- <li><a class="l" href="#growth">Growth</a></li> -->
+      <li><a class="l" href="#growth">Growth</a></li>
       <li><a class="l" href="#ai">GenAI use</a></li>
     </ul>
   </div>
@@ -564,18 +564,29 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
 </section>
 
 <!-- ============ GROWTH ============ -->
-<!-- <section class="sec" id="growth">
-  <div class="wrap">
+<section class="sec" id="growth">
+  <div class="wrap stack" style="gap:28px">
     <div class="sec-head col">
       <span class="eyebrow">Growth</span>
-      <h2>What changed from Project 1 to Project 2 (so far)</h2>
+      <h2>How my process changed across three projects</h2>
+      <p>Each project's reflection fed into the next one: from judging sketches in the margin, to structured critique, to testing ideas with a working prototype.</p>
     </div>
+    <ol class="steps col">
+      <li><div><h4>Project 1: quick sketches, quick judgments</h4><p>I sketched five use-and-recovery loops and judged each one with a short note in the margin (Sketch 1.1). My "prototype" was a sequence of drawn frames, so the idea was only ever tested on paper.</p></div></li>
+      <li><div><h4>Project 2: criteria first, structured critique, revision</h4><p>I wrote down three criteria before converging, critiqued each concept with I like / I wish / What if, and changed the design after a teammate's critique, moving pointing from the webcam to the mouse (Sketches 2.9 to 2.11). My reflection was that a static sketch hid the problems of working in a 3D environment, and that next time I should build something real.</p></div></li>
+      <li><div><h4>Project 3: learning by building</h4><p>I acted on that reflection. Instead of stopping at sketches, I tested the friction wheel by hand before committing to it, then printed five versions of the axle with different tolerances until it fit the motor shaft (Photos 3.3 to 3.8, Model 3.1). The physical build surfaced problems no sketch would have, like spacing the wheel so it didn't rub against the motor.</p></div></li>
+    </ol>
     <div class="col stack">
-      <p>In Project 1 I judged ideas with quick margin notes. In Project 2 so far I wrote explicit criteria first, ran a structured critique on every concept, and revised the design after a teammate's feedback.</p>
-      <div class="todo"><strong>To do</strong>Expand this in your own words, and update it once Project 2 is finished for Check-in 2. The top rubric band asks for approaches and tools <em>beyond what was covered in lecture</em>, so cite one or two papers or methods from the HCI literature that shaped your work (for example, on embodied interaction or remote collaboration awareness).</div>
+      <h3>What connects them</h3>
+      <p>Accessibility kept coming back as the reason behind my decisions: letting a mute expert type instead of speak in Project 2, and a hands-free lazy susan for people who can't easily reach or push it in Project 3.</p>
+      <h3>Beyond lecture</h3>
+      <ul>
+        <li><b>Houde and Hill, "What do prototypes prototype?" (1997).</b> They separate prototypes that explore look and feel, role, and implementation. My Project 2 sketches only covered role, which is why the 3D implementation problems stayed hidden until the reflection.</li>
+        <li><b>Buxton, <i>Sketching User Experiences</i> (2007).</b> Buxton argues sketches should be quick, cheap and plentiful to explore many options before committing. That is how I used sketching for divergence in every project, before narrowing down to one concept.</li>
+      </ul>
     </div>
   </div>
-</section> -->
+</section>
 
 <!-- ============ GENAI ============ -->
 <section class="sec" id="ai">
@@ -590,6 +601,7 @@ dialog.lb button { position: absolute; top: 8px; right: 8px; font: 700 1rem var(
       <p><b>Prompt (Project 1):</b> "I am working on an individual portfolio assignment for a Human-Computer Interaction course. I've attached the assignment brief and my concept sketches from Project 1. I need a skeleton portfolio website so I can focus on documenting my process."</p>
       <p><b>Prompt (Project 2):</b> "Use these sketches for the Part 2 section of my portfolio. Model it exactly the same as Part 1."</p>
       <p><b>Prompt (Project 3):</b> I gave Claude my build photos, the axle model, the brief and my sketches, and asked it to add a Project 3 section in the same style: "only reference my own work, this is a personal portfolio." It also rendered the axle model and built the interactive 3D viewer.</p>      
+      <p><b>Prompt (Growth):</b> I asked Claude to add back the Growth section using my existing project write-ups and the portfolio rubric. It drafted the text from what I had already written for each project, and I reviewed and edited it.</p>
       <p><b>What is mine:</b> All sketches, design ideas, critiques and decisions shown here. I reviewed and edited any AI-drafted text, and wrote the design philosophy, contribution and reflection sections myself.</p>
     </div>
   </div>
